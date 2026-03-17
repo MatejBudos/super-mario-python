@@ -22,10 +22,10 @@ class Collider:
                 if tile.rect is not None:
                     if self.entity.rect.colliderect(tile.rect):
                         if self.entity.vel.x > 0:
-                            self.entity.rect.right = tile.rect.left
+                            self.entity.rect.right = tile.rect.right
                             self.entity.vel.x = 0
                         if self.entity.vel.x < 0:
-                            self.entity.rect.left = tile.rect.right
+                            self.entity.rect.left = tile.rect.left
                             self.entity.vel.x = 0
 
     def checkY(self):
