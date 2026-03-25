@@ -139,14 +139,17 @@ class Mario(EntityBase):
         self.traits["bounceTrait"].jump = True
 
     def killEntity(self, ent):
-        if ent.__class__.__name__ != "Koopa":
-            ent.alive = True
-        else:
+        if ent.__class__.__name__ == "Koopa":
             ent.timer = 0
             ent.leftrightTrait.speed = 1
             ent.alive = True
             ent.active = False
             ent.bouncing = False
+
+
+        else:
+            ent.alive = False
+
         self.dashboard.points += 100
 
     def gameOver(self):
