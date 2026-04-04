@@ -87,12 +87,12 @@ class Mario(EntityBase):
                     self._onCollisionWithMob(ent, collisionState)
 
     def _onCollisionWithItem(self, item):
-        self._collectItem(item)
+        self._updateEntityList(item)
         self.dashboard.points += 100
         self.dashboard.coins += 1
         self.sound.play_sfx(self.sound.coin)
 
-    def _collectItem(self, item):
+    def _updateEntityList(self, item):
         self.levelObj.entityList.append(item)
 
     def _onCollisionWithBlock(self, block):
