@@ -94,6 +94,7 @@ class Mario(EntityBase):
 
     def _updateEntityList(self, item):
         self.levelObj.entityList.append(item)
+        return True
 
     def _onCollisionWithBlock(self, block):
         if not block.triggered:
